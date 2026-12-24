@@ -1,0 +1,38 @@
+[package]
+name = "douban-cli"
+version = "0.1.0"
+edition = "2024"
+description = "A fast, headless-friendly Douban CLI written in Rust for movies, books, doulists, and personal records."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/MrCroxx/douban-cli"
+keywords = ["douban", "cli", "movie", "book", "headless"]
+categories = ["command-line-utilities"]
+
+[lib]
+name = "douban_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "douban-cli"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+csv = "1"
+dirs = "6"
+qrcode = { version = "0.14", default-features = false }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "rustls-tls", "gzip", "brotli"] }
+scraper = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "io-std", "signal"] }
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"
+wiremock = "0.6"
